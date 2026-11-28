@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Find a doctor and book an appointment online.">
+  <title>CarePoint | Doctor Appointment Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">✚</span> carepoint<span class="dot">.</span></a>
+  <nav><a href="#doctors">Find Doctors</a><a href="#how">How it works</a><a href="#appointments">My Appointments</a></nav>
+  <a class="nav-cta" href="#doctors">Book a visit <span>↗</span></a>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="pulse"></span> YOUR HEALTH, OUR PRIORITY</span>
+      <h1>Healthcare made<br><em>simple.</em></h1>
+      <p>Find trusted doctors, choose a time that works for you, and book your appointment in just a few clicks.</p>
+      <div class="hero-actions"><a class="primary-btn" href="#doctors">Find a doctor <span>→</span></a><a class="text-link" href="#how">How it works <span>↘</span></a></div>
+      <div class="trust-row"><div class="avatar-stack"><span>AR</span><span>MN</span><span>RS</span></div><div><strong>Care that fits your life</strong><small>Simple · Secure · Convenient</small></div></div>
+    </div>
+    <div class="hero-art">
+      <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+      <div class="doctor-illustration"><div class="doctor-head"></div><div class="doctor-body"><div class="coat"></div><div class="steth">⌁</div></div></div>
+      <div class="float-card availability"><span class="green-check">✓</span><div><b>Appointments</b><small>Easy online booking</small></div></div>
+      <div class="float-card rating"><span class="star">★</span><div><b>Care you can trust</b><small>Experienced specialists</small></div></div>
+      <div class="hero-note">A healthier you starts here.</div>
+    </div>
+  </section>
+  <section class="stats">
+    <div><b>6+</b><span>Specialist doctors</span></div><div><b>8</b><span>Daily time slots</span></div><div><b>24/7</b><span>Online booking</span></div><div><b>100%</b><span>Simple experience</span></div>
+  </section>
+  <section class="section" id="doctors">
+    <div class="section-heading"><div><span class="eyebrow">MEET YOUR DOCTOR</span><h2>Find the right specialist</h2><p>Choose a doctor and book a convenient appointment.</p></div><div class="search-wrap"><span>⌕</span><input id="doctorSearch" type="search" placeholder="Search doctor or specialty..." aria-label="Search doctors"></div></div>
+    <div class="filter-row" id="filters"><button class="filter active" data-filter="All">All specialists</button><button class="filter" data-filter="Cardiologist">Cardiology</button><button class="filter" data-filter="Dermatologist">Dermatology</button><button class="filter" data-filter="Pediatrician">Pediatrics</button><button class="filter" data-filter="General Physician">General</button><button class="filter" data-filter="Orthopedic">Orthopedic</button><button class="filter" data-filter="Neurologist">Neurology</button></div>
+    <div class="doctor-grid" id="doctorGrid"><div class="loading">Loading doctors...</div></div>
+  </section>
+  <section class="how-section" id="how"><div class="section-heading centered"><span class="eyebrow">THREE SIMPLE STEPS</span><h2>Your visit, sorted.</h2><p>Booking quality healthcare shouldn't be complicated.</p></div><div class="steps">
+    <article><span class="step-no">01</span><div class="step-icon">⌕</div><h3>Choose a doctor</h3><p>Browse specialists and select the doctor who best suits your needs.</p></article>
+    <article><span class="step-no">02</span><div class="step-icon">▦</div><h3>Pick a time</h3><p>Select an available date and time slot that fits your schedule.</p></article>
+    <article><span class="step-no">03</span><div class="step-icon">✓</div><h3>You're booked</h3><p>Enter your details and receive an instant booking confirmation.</p></article>
+  </div></section>
+  <section class="section appointments-section" id="appointments"><div class="section-heading"><div><span class="eyebrow">YOUR BOOKINGS</span><h2>My appointments</h2><p>Review or cancel your upcoming appointments.</p></div><button class="outline-btn" id="refreshAppointments">↻ Refresh</button></div><div id="appointmentList" class="appointment-list"><div class="empty">Loading appointments...</div></div></section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-mark">✚</span> carepoint<span class="dot">.</span></a><p>Making healthcare easier, one appointment at a time.</p><small>© 2026 CarePoint · Academic project demonstration</small></footer>
+
+<div class="modal-backdrop" id="bookingModal" aria-hidden="true">
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+    <div class="modal-top"><span class="eyebrow">BOOK AN APPOINTMENT</span><h2 id="modalTitle">Let's get you scheduled.</h2><p id="selectedDoctor"></p></div>
+    <form id="bookingForm">
+      <input type="hidden" id="doctorId">
+      <div class="form-grid">
+        <label class="full">Patient full name<input id="patientName" required minlength="2" placeholder="Enter your full name"></label>
+        <label>Email address<input id="email" type="email" required placeholder="you@example.com"></label>
+        <label>Phone number<input id="phone" type="tel" required pattern="[0-9+\\-\\s]{10,15}" placeholder="10-digit mobile number"></label>
+        <label>Appointment date<input id="date" type="date" required></label>
+        <label>Available time<select id="time" required><option value="">Select a date first</option></select></label>
+        <label class="full">Reason for visit <span class="optional">(optional)</span><textarea id="reason" rows="3" placeholder="Briefly describe your concern"></textarea></label>
+      </div>
+      <div class="fee-line"><span>Consultation fee</span><strong id="fee">₹0</strong></div>
+      <p class="form-error" id="formError" role="alert"></p>
+      <button class="primary-btn submit-btn" type="submit" id="submitBooking">Confirm appointment <span>→</span></button>
+      <small class="privacy-note">This is a demonstration booking system. Do not enter sensitive medical information.</small>
+    </form>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>

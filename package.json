@@ -1,0 +1,8 @@
+{
+  "name": "doctor-appointment-booking",
+  "version": "1.0.0",
+  "description": "Doctor Appointment Booking System - HTML, CSS, JavaScript and Node.js",
+  "main": "server.js",
+  "scripts": {"start": "node server.js", "dev": "node server.js"},
+  "dependencies": {"express": "^4.21.2"}
+}
